@@ -1,0 +1,84 @@
+﻿<Window x:Class="MySimpleMusicPlayer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MySimpleMusicPlayer"
+        mc:Ignorable="d"
+        Title="My Simple Music Player"  
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        MouseLeftButtonUp="Window_MouseLeftButtonUp"
+        Height="500" Width="800"
+        Background="#2C2C2C"
+        Closed="Window_Closed">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Playlist -->
+        <ListBox x:Name="PlaylistBox" Grid.Row="0" Margin="10"
+                 Background="#3C3C3C" Foreground="White"
+                 ItemsSource="{Binding AudioPlayList}"
+                 SelectedIndex="{Binding CurrentIndex}"
+                 SelectedValue="{Binding SelectedAudioFileName}"
+                 SelectionChanged="PlaylistBox_SelectionChanged" />
+        <!--<ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding SelectedAudioFilePath}" Padding="5"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>-->
+
+
+        <!-- Progress Bar -->
+        <StackPanel Grid.Row="1" Margin="10,0,10,10">
+            <Slider x:Name="ProgressSlider" 
+                    Minimum="0" Maximum="100" 
+                    Value="{Binding CurrentSliderProgress}"
+                    GotMouseCapture="ProgressSlider_GotMouseCapture"
+                    LostMouseCapture="ProgressSlider_LostMouseCapture"
+                    ValueChanged="ProgressSlider_ValueChanged"
+                    Background="#555"/>
+            <TextBlock x:Name="TimeLabel" 
+                       Foreground="White" 
+                       HorizontalAlignment="Center"
+                       Text="{Binding TimerDisplayText}"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Controls -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="10">
+            <Button x:Name="buttonOpen"  Content="Open File" Click="buttonOpen_Click"
+                    Width="90" Height="35" Margin="5"
+                    Background="#007ACC" Foreground="White"/>
+            <Button x:Name="buttonPrevious"  Content="Previous" Click="buttonPrevious_Click" 
+                    Width="80" Height="35" Margin="5"
+                    Background="#555" Foreground="White"/>
+            <Button x:Name="PlayPauseBtn" Content="{Binding PlayPauseButtonText}" Click="PlayPauseBtn_Click" 
+                    Width="80" Height="35" Margin="5"
+                    Background="#4CAF50" Foreground="White"/>
+            <Button x:Name="buttonStop"  Content="Stop" Click="buttonStop_Click" 
+                    Width="80" Height="35" Margin="5"
+                    Background="#F44336" Foreground="White"/>
+            <Button x:Name="buttonNext"  Content="Next" Click="buttonNext_Click" 
+                    Width="80" Height="35" Margin="5"
+                    Background="#555" Foreground="White"/>
+            <CheckBox x:Name="ContinuousPlayCheck" Content="Continuous" 
+                      IsChecked="{Binding IsContinuousPlaybackChecked}" Foreground="White" 
+                      VerticalAlignment="Center" Margin="10,0"/>
+            <CheckBox x:Name="ShuffleCheck" Content="Shuffle" 
+                      Foreground="White" 
+                      IsChecked="{Binding IsShuffleChecked}"
+                      VerticalAlignment="Center" Margin="10,0"/>
+            <Button Content="Convert to MP3" Click="ConvertToMP3_Click" 
+                    Width="110" Height="35" Margin="5"
+                    Background="#FF9800" Foreground="White"/>
+        </StackPanel>
+
+
+    </Grid>
+</Window>
